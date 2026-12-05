@@ -67,8 +67,19 @@ small,.muted{color:#627267;font-size:12px}.notice{background:#fff8df;border:1px 
 </main>
 <script>
 const KEY='mbl_shilpkar_rewards_v1';
-let db=JSON.parse(localStorage.getItem(KEY)||'{"customers":[],"purchases":[]}');
-function persist(){localStorage.setItem(KEY,JSON.stringify(db));}
+function persist(){
+  localStorage.setItem(KEY,JSON.stringify(db));
+  fetch('https://script.google.com/macros/s/AKfycbwqZ53WVr3p9XPbiZL1M7sqmVweH3bH-R3tUph-yMGezbXB5i8RWR_5SiWM8mLRYcud/exec',{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({
+      token:'MBL-INDRANA-2026-SECURE',
+      backup:db
+    })
+  }).catch(err=>console.log('Backup error',err));
+}
+
 function points(a,eligible){
  if(!eligible)return {p:0,r:'स्कीम-योग्य सामान नहीं'};
  if(a<100)return {p:0,r:'₹100 से कम पर पॉइंट नहीं'};
