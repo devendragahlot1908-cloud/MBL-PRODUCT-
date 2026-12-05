@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>MBL Shilpkar Rewards</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:#17251c;background:#f3f7f3}
+*{box-sizing:border-box}body{margin:0}header{background:#14532d;color:white;padding:22px 18px}
+h1{font-size:23px;margin:0 0 5px}.sub{opacity:.9;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}.card{background:white;border:1px solid #dce8de;border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #163d2010}
+h2{font-size:18px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+input{width:100%;padding:12px;border:1px solid #cbd8cd;border-radius:9px;font:inherit;font-size:16px;background:white}
+button,.btn{border:0;border-radius:10px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.primary{background:#166534;color:white;width:100%;margin-top:14px}.secondary{background:#e8f3ea;color:#14532d}.danger{background:#fee2e2;color:#991b1b}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#edf7ef;border-radius:11px;padding:13px}.num{font-size:24px;font-weight:800;color:#14532d}
+small,.muted{color:#627267;font-size:12px}.notice{background:#fff8df;border:1px solid #f0dfa3;padding:11px;border-radius:10px;font-size:13px;line-height:1.5}.points-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.points-table th,.points-table td{padding:9px 8px;border-bottom:1px solid #e5eee6;text-align:left}.points-table th{background:#edf7ef;color:#14532d}.points-table td:last-child,.points-table th:last-child{text-align:right}.rule-note{font-size:12px;color:#627267;margin-top:9px;line-height:1.5}
+.item{border-top:1px solid #e7eee8;padding:12px 0;display:flex;justify-content:space-between;gap:10px}.item:first-child{border-top:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.actions button{font-size:13px;padding:9px}
+.hidden{display:none}.full{grid-column:1/-1}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style></head>
+<body>
+<header><h1>MBL Shilpkar Rewards</h1><div class="sub">महालक्ष्मी किराना स्टोर · इंद्राणा</div></header>
+<main>
+<div class="notice">यह शुरुआती ऑफलाइन ऐप है। रिकॉर्ड इसी मोबाइल के ब्राउज़र में सेव होंगे। SMS अपने आप नहीं जाएगा—मैसेज तैयार होकर आपके फोन के SMS ऐप में खुलेगा; Send आपको दबाना होगा।</div>
+<section class="card">
+<h2>शिल्पकार जोड़ें</h2>
+<div class="grid">
+<div><label for="name">शिल्पकार का नाम</label><input id="name" placeholder="पूरा नाम"></div>
+<div><label for="phone">मोबाइल नंबर</label><input id="phone" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर"></div>
+</div><button class="primary" onclick="addCustomer()">शिल्पकार सेव करें</button>
+</section>
+<section class="card">
+<h2>खरीदारी के पॉइंट नियम</h2>
+<table class="points-table" aria-label="खरीदारी के पॉइंट नियम">
+<thead><tr><th>खरीदारी की रकम</th><th>पॉइंट</th></tr></thead>
+<tbody>
+<tr><td>₹100–₹249</td><td>5</td></tr>
+<tr><td>₹250–₹499</td><td>10</td></tr>
+<tr><td>₹500–₹749</td><td>15</td></tr>
+<tr><td>₹750–₹1,000</td><td>25</td></tr>
+<tr><td>₹1,001–₹1,249</td><td>30</td></tr>
+<tr><td>₹1,250–₹1,499</td><td>35</td></tr>
+<tr><td>₹1,500–₹1,749</td><td>40</td></tr>
+<tr><td>₹1,750–₹1,999</td><td>45</td></tr>
+</tbody></table>
+<div class="rule-note">₹1,000 से अधिक खरीदारी पर आगे हर अगले ₹250 के स्लैब में 5 पॉइंट बढ़ेंगे। ₹100 से कम खरीदारी पर पॉइंट नहीं मिलेंगे। ये पॉइंट केवल स्कीम-योग्य MBL लोगो/स्टिकर वाले सामान पर लागू हैं।</div>
+</section>
+<section class="card">
+<h2>खरीदारी दर्ज करें</h2>
+<label for="customer">शिल्पकार चुनें</label><select id="customer" style="width:100%;padding:12px;border:1px solid #cbd8cd;border-radius:9px;font:inherit;background:white"><option value="">पहले शिल्पकार जोड़ें</option></select>
+<label for="amount">खरीदारी की रकम (₹)</label><input id="amount" type="number" min="0" step="1" placeholder="उदाहरण: 500" oninput="preview()">
+<label style="display:flex;gap:9px;align-items:center;font-weight:500"><input id="eligible" type="checkbox" checked style="width:18px;height:18px"> खरीदारी में MBL लोगो/स्टिकर वाला स्कीम-योग्य सामान शामिल है</label>
+<div class="stats" style="margin-top:12px"><div class="stat"><small>इस खरीद के पॉइंट</small><div class="num" id="newPoints">0</div></div><div class="stat"><small>नियम</small><div id="rule" style="font-weight:700;margin-top:6px">रकम डालें</div></div></div>
+<button class="primary" onclick="savePurchase()">खरीदारी सेव करें और SMS खोलें</button>
+</section>
+<section class="card">
+<h2>शिल्पकारों का रिकॉर्ड</h2><input id="search" placeholder="नाम या मोबाइल से खोजें" oninput="render()">
+<div id="customers" style="margin-top:10px"></div>
+</section>
+<section class="card">
+<h2>डेटा बैकअप</h2><div class="muted">मोबाइल बदलने या ब्राउज़र डेटा मिटने से पहले बैकअप डाउनलोड करें।</div>
+<div class="actions"><button class="secondary" onclick="backup()">बैकअप डाउनलोड</button><button class="secondary" onclick="document.getElementById('restore').click()">बैकअप वापस डालें</button><input id="restore" class="hidden" type="file" accept="application/json" onchange="restore(event)"></div>
+</section>
+</main>
+<script>
+const KEY='mbl_shilpkar_rewards_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"customers":[],"purchases":[]}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));}
+function points(a,eligible){
+ if(!eligible)return {p:0,r:'स्कीम-योग्य सामान नहीं'};
+ if(a<100)return {p:0,r:'₹100 से कम पर पॉइंट नहीं'};
+ if(a<=249)return {p:5,r:'₹100–₹249 = 5 पॉइंट'};
+ if(a<=499)return {p:10,r:'₹250–₹499 = 10 पॉइंट'};
+ if(a<=749)return {p:15,r:'₹500–₹749 = 15 पॉइंट'};
+ if(a<=1000)return {p:25,r:'₹750–₹1,000 = 25 पॉइंट'};
+ if(a<=1249)return {p:30,r:'₹1,001–₹1,249 = 30 पॉइंट'};
+ const step=Math.floor((a-1250)/250);
+ const p=35+step*5;
+ const lower=1250+step*250;
+ const upper=lower+249;
+ return {p,r:`₹${lower}–₹${upper} = ${p} पॉइंट`};
+}
+function addCustomer(){
+ const n=document.getElementById('name').value.trim(), ph=document.getElementById('phone').value.replace(/\D/g,'');
+ if(!n||!/^\d{10}$/.test(ph)){alert('नाम और सही 10 अंकों का मोबाइल नंबर भरें।');return;}
+ if(db.customers.some(c=>c.phone===ph)){alert('यह मोबाइल नंबर पहले से मौजूद है।');return;}
+ db.customers.push({id:Date.now().toString(),name:n,phone:ph});persist();
+ document.getElementById('name').value='';document.getElementById('phone').value='';refresh();alert('शिल्पकार सेव हो गया।');
+}
+function refresh(){
+ const s=document.getElementById('customer'),v=s.value;
+ s.innerHTML='<option value="">शिल्पकार चुनें</option>'+db.customers.map(c=>`<option value="${c.id}">${esc(c.name)} — ${c.phone}</option>`).join('');
+ s.value=v;render();preview();
+}
+function preview(){const a=Number(document.getElementById('amount').value||0),x=points(a,document.getElementById('eligible').checked);document.getElementById('newPoints').textContent=x.p;document.getElementById('rule').textContent=x.r;}
+function balance(id){return db.purchases.filter(p=>p.customerId===id).reduce((s,p)=>s+p.points,0);}
+function savePurchase(){
+ const id=document.getElementById('customer').value,a=Number(document.getElementById('amount').value),eligible=document.getElementById('eligible').checked;
+ const c=db.customers.find(x=>x.id===id);if(!c){alert('पहले शिल्पकार चुनें।');return;}if(!a||a<1){alert('खरीदारी की सही रकम भरें।');return;}
+ const x=points(a,eligible);if(!x.p&&!confirm(x.r+'। क्या बिना पॉइंट के खरीदारी सेव करनी है?'))return;
+ const p={id:Date.now().toString(),customerId:id,amount:a,points:x.p,date:new Date().toISOString(),eligible};db.purchases.push(p);persist();refresh();
+ const total=balance(id);
+ const msg=`प्रिय ${c.name}, आपने महालक्ष्मी किराना स्टोर, इंद्राणा से ₹${a} की खरीदारी की। इस खरीद पर ${x.p} नए MBL पॉइंट जुड़े हैं। आपका कुल बैलेंस ${total} पॉइंट है। धन्यवाद।`;
+ document.getElementById('amount').value='';preview();
+ const smsUrl='sms:'+c.phone+'?body='+encodeURIComponent(msg);
+ window.location.href=smsUrl;
+}
+function render(){
+ const q=(document.getElementById('search').value||'').toLowerCase(),el=document.getElementById('customers');
+ const list=db.customers.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q));
+ if(!list.length){el.innerHTML='<div class="muted">अभी कोई शिल्पकार नहीं जोड़ा गया।</div>';return;}
+ el.innerHTML=list.map(c=>{
+ const total=balance(c.id),hist=db.purchases.filter(p=>p.customerId===c.id).slice().reverse();
+ return `<div class="item"><div style="min-width:0"><b>${esc(c.name)}</b><div class="muted">${c.phone}</div><div style="margin-top:5px">कुल बैलेंस: <b>${total} पॉइंट</b></div><div class="muted">${hist.length} खरीदारी</div></div><div><button class="secondary" onclick="showHistory('${c.id}')">हिसाब</button></div></div>`;
+ }).join('');
+}
+function showHistory(id){
+ const c=db.customers.find(x=>x.id===id),h=db.purchases.filter(p=>p.customerId===id);
+ const lines=h.map(p=>`${new Date(p.date).toLocaleDateString('hi-IN')} — ₹${p.amount} — ${p.points} पॉइंट`).join('\n')||'अभी कोई खरीदारी नहीं';
+ alert(`${c.name}\nकुल पॉइंट: ${balance(id)}\n\n${lines}`);
+}
+function backup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MBL-Shilpkar-Backup.json';a.click();URL.revokeObjectURL(a.href);}
+function restore(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.customers)||!Array.isArray(d.purchases))throw 0;db=d;persist();refresh();alert('बैकअप वापस आ गया।');}catch(_){alert('यह सही MBL बैकअप फाइल नहीं है।');}};r.readAsText(f);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+refresh();
+</script></body></html>
